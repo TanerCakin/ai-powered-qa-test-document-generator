@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>www.ai.qa.documantation.builder.co.uk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+<!-- ✅ Wrapper for dropdown -->
+<div class="plan-selector">
+  <label class="dropdown-label" id="testPlanLabel">
+  📋 <strong>AI-POWERED QA DOCUMENTATION BUILDER</strong>
+</label>
+
+  <!-- Custom nested dropdown -->
+  <div class="menu-select" data-target-input="#testPlanValue" aria-labelledby="testPlanLabel">
+    <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">
+      <span class="menu-current">Select Your Test Plan</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+    </button>
+
+    <div class="menu-list" role="menu">
+      <div class="menu-item has-submenu" role="none">
+        <button class="menu-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+          Regression Testing
+          <span class="submenu-caret">›</span>
+        </button>
+        <div class="submenu" role="menu">
+          <button class="menu-link" role="menuitem" data-value="reg_unit" data-label="Regression Testing - Unit">Unit Regression Testing</button>
+          <button class="menu-link" role="menuitem" data-value="reg_partial" data-label="Regression Testing - Partial">Partial Regression Testing</button>
+          <button class="menu-link" role="menuitem" data-value="reg_full" data-label="Regression Testing - Full">Full Regression Testing</button>
+        </div>
+      </div>
+      <div class="menu-item has-submenu" role="none">
+        <button class="menu-link" role="menuitem" aria-haspopup="true" aria-expanded="false">
+          Smoke Testing
+          <span class="submenu-caret">›</span>
+        </button>
+        <div class="submenu" role="menu">
+          <button class="menu-link" role="menuitem" data-value="smoke_qa" data-label="Smoke Testing - QA">QA Smoke Testing</button>
+          <button class="menu-link" role="menuitem" data-value="smoke_stage" data-label="Smoke Testing - Stage">Stage Smoke Testing</button>
+          <button class="menu-link" role="menuitem" data-value="smoke_uat" data-label="Smoke Testing - UAT">UAT Smoke Testing</button>
+          <button class="menu-link" role="menuitem" data-value="smoke_live" data-label="Smoke Testing - Live">Live Smoke Testing</button>
+        </div>
+      </div>
+     <!-- <button class="menu-item" role="menuitem" data-value="smoke_testing" data-label="Smoke Testing">Smoke Testing</button> -->
+      <button class="menu-item" role="menuitem" data-value="unit_testing" data-label="Unit Testing">Unit Testing</button>
+      <button class="menu-item" role="menuitem" data-value="integration_testing" data-label="Integration Testing">Integration Testing</button>
+      <button class="menu-item" role="menuitem" data-value="performance_testing" data-label="Performance Testing">Performance Testing</button>
+      <button class="menu-item" role="menuitem" data-value="component_testing" data-label="Component Testing">Component Testing</button>
+      <button class="menu-item" role="menuitem" data-value="uat" data-label="UAT (User Acceptance Testing)">UAT (User Acceptance Testing)</button>
+      <button class="menu-item" role="menuitem" data-value="db_testing" data-label="DB Testing">DB Testing</button>
+      <button class="menu-item" role="menuitem" data-value="api_testing" data-label="API Testing">API Testing</button>
+    </div>
+  </div>
+
+  <!-- Hidden value like a real <select> -->
+  <input type="hidden" id="testPlanValue" name="testPlan" />
+</div>
+
+
+    <!-- ✅ Buttons on the right -->
+    <nav class="actions">
+      <button id="editLayoutBtn" class="btn">✏️ Edit Plan</button>
+      <button id="exportPlanCsvBtn" class="btn">⬇ Export Test Plan CSV</button>
+      <button id="exportCasesCsvBtn" class="btn">⬇ Export Test Cases CSV</button>
+      <button id="printBtn" class="btn">🖨 Print</button>
+      <button id="restoreBuiltInsBtn" class="btn">↩ Restore Plan</button>
+      <button id="gotoTestSuiteBtn" class="btn">🧪 Test Suite</button>
+      <button id="aiEditAllBtn" class="btn ai-top-btn">✨ Edit by AI</button>
+
+    </nav>
+
+  </div>
+</header>
+
+  <main class="container">
+    <section class="card" id="common">
+      <div class="page-title">
+        <h1>Test Plan <span id="planHeading" class="muted"></span></h1>
+
+      <!-- Build Version now behaves like a panel -->
+            <div class="panel buildref-panel">
+              <div class="panel-tools">
+                <button class="tool-btn tool-muted" data-act="buildref-rename">Rename</button>
+                <button class="tool-btn tool-danger" data-act="buildref-hide">Hide</button>
+              </div>
+
+              <label class="buildref-wrap">
+                <span class="buildref-label">Build Version:</span>
+                <input id="buildRef" class="buildref-input" placeholder="e.g. 2025.11.08-rc1" />
+              </label>
+            </div>
+          </div>
+
+      <div class="grid" id="commonGrid">
+        <div class="panel">
+          <h2 class="editable-title" data-key="purposeScope">Purpose &amp; Scope</h2>
+          <textarea id="purposeScope" rows="4"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="assumptions">Assumptions</h2>
+            <textarea id="assumptions" rows="4"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="strategy">Strategy</h2>
+            <textarea id="strategy" rows="4"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="entryCriteria">Entry Criteria</h2>
+            <textarea id="entryCriteria" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="exitCriteria">Exit Criteria</h2>
+            <textarea id="exitCriteria" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="envTools">Environments &amp; Tools</h2>
+            <textarea id="envTools" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="testData">Test Data</h2>
+            <textarea id="testData" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="risks">Risks &amp; Mitigations</h2>
+            <textarea id="risks" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="perf">Performance Baseline</h2>
+            <textarea id="perf" rows="2"></textarea>
+          </div>
+
+          <div class="panel">
+            <h2 class="editable-title" data-key="reporting">Reporting &amp; Deliverables</h2>
+            <textarea id="reporting" rows="2"></textarea>
+          </div>
+      </div>
+      <div class="toolbar">
+        <button id="saveCommonBtn" class="btn primary">💾 Save Plan</button>
+        <button id="addSectionBtn" class="btn">➕ Section</button>
+      </div>
+      <section class="card" id="pages">
+        <div class="page-header">
+            <h1>Test Suite</h1>
+            <button id="editModulesBtn" class="btn">✏️ Edit Modules</button>
+
+            <div class="page-tools">
+                <button id="restoreModulesBtn" class="btn">↩ Restore Modules</button>
+                <button id="addPageBtn_modules" class="btn">+ Page</button>
+                <button id="addCaseBtn_modules" class="btn">+ Test Case</button>
+
+                <label class="picker">
+                  <span>Select page:</span>
+                  <select id="pagePicker"></select>
+                </label>
+              </div>
+
+          </div>
+        <div id="pageContent"></div>
+      </section>
+
+  </main>
+
+  <!-- Modals -->
+  <dialog id="pageModal">
+    <form method="dialog" id="pageForm">
+      <h3>Add / Edit Page</h3>
+      <label>Name <input required name="name" id="pageName" /></label>
+        <menu>
+          <button value="cancel" class="btn" formnovalidate>Cancel</button>
+          <button id="savePage" value="default" class="btn primary">Save</button>
+        </menu>
+
+    </form>
+  </dialog>
+
+  <dialog id="caseModal">
+    <form method="dialog" id="caseForm">
+      <h3>Add Test Case</h3>
+      <label>Page
+        <select name="page" id="casePage"></select>
+      </label>
+      <label>ID <input required name="id" id="caseId" /></label>
+      <label>Priority
+        <select name="priority" id="casePriority">
+          <option>High</option><option>Medium</option><option>Low</option>
+        </select>
+      </label>
+      <label>Type
+        <select name="type" id="caseType">
+          <option>Automated</option><option>Manual</option>
+        </select>
+      </label>
+      <label>Title <input required name="title" id="caseTitle" /></label>
+      <label>Steps (one per line)
+        <textarea name="steps" id="caseSteps" rows="4"></textarea>
+      </label>
+      <label>Expected
+        <textarea name="expected" id="caseExpected" rows="3"></textarea>
+      </label>
+      <menu>
+        <button value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button id="saveCase" value="default" class="btn primary">Save</button>
+      </menu>
+
+    </form>
+  </dialog>
+
+    <dialog id="addSectionModal">
+    <form method="dialog" id="addSectionForm">
+      <h3>Add Section</h3>
+      <label>Title <input required name="title" id="addSectionTitle" /></label>
+      <label>Rows
+        <select id="addSectionRows">
+          <option>2</option><option selected>3</option><option>4</option><option>6</option>
+        </select>
+      </label>
+      <menu>
+        <button value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button id="createSectionBtn" value="default" class="btn primary">Create</button>
+      </menu>
+
+    </form>
+  </dialog>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

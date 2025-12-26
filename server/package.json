@@ -1,0 +1,16 @@
+{
+  "name": "qa-docs-backend",
+  "version": "1.0.0",
+  "description": "Backend for AI-powered QA test plan editor",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.19.0"
+  }
+}

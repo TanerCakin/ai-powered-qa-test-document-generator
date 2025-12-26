@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "generatedOn": "2025-11-07T13:11:06.932623Z",
+    "owner": "QA Team"
+  },
+  "common": {
+    "purposeScope": "Ensure recent changes do not break existing functionality.",
+    "assumptions": "Stable build; code freeze; deterministic test data.",
+    "strategy": "Selection + prioritization; automated smoke + manual exploratory.",
+    "entryCriteria": "Build deployed; env healthy; data ready; impact analysis done.",
+    "exitCriteria": "100% High pass; Medium \u226595%; no Sev1/2; reports done.",
+    "envTools": "Playwright/Cypress/Selenium; Jenkins/GitHub Actions; Lighthouse/Axe.",
+    "testData": "Guest/logged-in; locales; valid/invalid emails; flags on/off.",
+    "risks": "CMS drift; 3rd-party flakiness; CDN cache; personalization variance.",
+    "perf": "FCP \u22642.0s; LCP \u22642.5s; CLS \u22640.1; INP/TBT within thresholds.",
+    "reporting": "Daily summary; pass/fail; defects; performance deltas; final report."
+  },
+  
+    "layout": {
+      "sections": [
+        { "key": "purposeScope", "title": "Purpose & Scope", "rows": 4, "builtIn": true, "visible": true },
+        { "key": "assumptions",  "title": "Assumptions",      "rows": 4, "builtIn": true, "visible": true },
+        { "key": "strategy",     "title": "Strategy",         "rows": 3, "builtIn": true, "visible": true },
+        { "key": "entryCriteria","title": "Entry Criteria",   "rows": 3, "builtIn": true, "visible": true },
+        { "key": "exitCriteria", "title": "Exit Criteria",    "rows": 3, "builtIn": true, "visible": true },
+        { "key": "envTools",     "title": "Environments & Tools", "rows": 3, "builtIn": true, "visible": true },
+        { "key": "testData",     "title": "Test Data",        "rows": 3, "builtIn": true, "visible": true },
+        { "key": "risks",        "title": "Risks & Mitigations", "rows": 3, "builtIn": true, "visible": true },
+        { "key": "perf",         "title": "Performance Baseline", "rows": 2, "builtIn": true, "visible": true },
+        { "key": "reporting",    "title": "Reporting & Deliverables", "rows": 2, "builtIn": true, "visible": true }
+      ]
+    },
+    "custom": {},
+
+  "pages": [
+    {
+      "name": "Home",
+      "automation": {
+        "automate": [
+          "Header/nav links",
+          "Hero CTA",
+          "Search flow",
+          "Cookie consent",
+          "Footer links",
+          "Newsletter validations",
+          "Analytics beacons",
+          "Responsive checks"
+        ],
+        "manual": [
+          "Visual polish",
+          "Carousel behavior",
+          "Personalization",
+          "Accessibility checks"
+        ]
+      },
+      "cases": [
+        {
+          "id": "HP-001",
+          "priority": "High",
+          "type": "Automated",
+          "title": "Home loads without errors",
+          "steps": [
+            "Open '/'",
+            "Verify 200",
+            "Check console"
+          ],
+          "expected": "Homepage renders without Sev1 errors"
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "automation": {
+        "automate": [
+          "Plan cards",
+          "Select plan CTA",
+          "Promo validation",
+          "Currency/locale switch",
+          "Analytics events"
+        ],
+        "manual": [
+          "Compare-table readability",
+          "Discount edge cases",
+          "A/B variant visual QA"
+        ]
+      },
+      "cases": [
+        {
+          "id": "PL-001",
+          "priority": "High",
+          "type": "Automated",
+          "title": "Plans render with metadata",
+          "steps": [
+            "Open '/plans'",
+            "Collect cards",
+            "Check fields"
+          ],
+          "expected": "All plans have correct fields"
+        }
+      ]
+    },
+    {
+      "name": "Manage",
+      "automation": {
+        "automate": [
+          "Dashboard loads",
+          "Update profile",
+          "Change password validation",
+          "Subscription status",
+          "Logout flow"
+        ],
+        "manual": [
+          "Permissions-driven UI",
+          "Partial onboarding",
+          "Verification UX"
+        ]
+      },
+      "cases": [
+        {
+          "id": "MG-001",
+          "priority": "High",
+          "type": "Automated",
+          "title": "Dashboard renders for authenticated user",
+          "steps": [
+            "Login",
+            "Open '/manage'",
+            "Wait widgets"
+          ],
+          "expected": "Widgets visible; no auth errors"
+        }
+      ]
+    }
+  ]
+}

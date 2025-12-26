@@ -1,0 +1,469 @@
+/* ================================
+   Light Blue Theme — Full App
+   ================================ */
+:root{
+  /* Background & surfaces */
+  --bg:#dfeeff;          /* page background (light blue) */
+  --bg2:#cfe3ff;         /* gradient mix */
+  --surface:#ffffff;     /* cards/panels */
+  --surface-2:#f6f9ff;   /* subtle alt surface */
+
+  /* Text & lines */
+  --text:#0f172a;        /* main text (very dark blue) */
+  --muted:#50607a;       /* secondary text */
+  --line:#bcd1f0;        /* dividers/borders */
+
+  /* Accents */
+  --brand:#2564ebe3;       /* primary blue */
+  --brand-2:#4eeb25;     /* lighter blue */
+  --brand-3:#60a5fa;     /* hover ring */
+  --ok:#16a34a;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+
+  /* Shadows */
+  --shadow:0 8px 20px rgba(15, 23, 42, .08);
+  --shadow-strong:0 10px 28px rgba(15, 23, 42, .12);
+}
+
+*{box-sizing:border-box}
+
+/* ===========================
+   Unified Green Theme Buttons
+   =========================== */
+
+.btn,
+.panel-tools .tool-btn,
+.topbar button,
+.topbar .btn,
+.menu-trigger {
+  background: linear-gradient(180deg, var(--brand-2), var(--brand)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.4) !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+  border-radius: 12px !important;
+}
+
+/* Hover effect */
+.btn:hover,
+.panel-tools .tool-btn:hover,
+.menu-trigger:hover {
+  filter: brightness(1.08) !important;
+}
+
+/* Pressed state */
+.btn:active,
+.panel-tools .tool-btn:active,
+.menu-trigger:active {
+  transform: translateY(1px) !important;
+  filter: brightness(0.95) !important;
+}
+
+/* Panel tools (Rename/Rows/Hide icons) 
+.panel-tools .tool-btn {
+  padding: 4px 6px !important;
+  font-size: 12px !important;
+  background: rgba(255,255,255,0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.5) !important;
+  backdrop-filter: blur(4px);
+}*/
+
+/* Panel tools hover */
+.panel-tools .tool-btn:hover {
+  background: rgba(255,255,255,0.28) !important;
+}
+
+/* Topbar dropdown trigger buttons */
+.menu-trigger {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand)) !important;
+  border: 1px solid rgba(255,255,255,0.4) !important;
+}
+
+/* Labels inside green panels */
+.panel h2 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+}
+
+
+/* ===== Page ===== */
+body{
+  margin:0;
+  background:linear-gradient(135deg, var(--bg), var(--bg2));
+  color:var(--text);
+ /* font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial; */
+}
+
+.container{
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  position: sticky !important;
+  top: 0;
+  background: rgba(230, 240, 255, .9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  z-index: 2000 !important;
+}
+
+.topbar .container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.brand{font-weight:700; color:#0b1a32}
+
+.actions{display:flex; gap:8px; flex-wrap:wrap}
+
+/* ===== Plan selector (label + dropdown) ===== */
+/* Add some room above the dropdown so it doesn't overlap the label */
+.plan-selector {
+  padding-top: 32px;        /* tweak this value if needed */
+}
+
+/* Visually center the label across the whole topbar */
+.dropdown-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 8px;                 /* adjust up/down if you like */
+  text-align: center;
+  width: auto;
+}
+/* Center ONLY the label text, not the dropdown */
+.plan-selector .dropdown-label {
+  width: 100%;
+  text-align: center !important;
+}
+
+.topbar .dropdown{
+  width:420px; max-width:100%;
+  background:#ffffff;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:14px;
+  box-shadow:var(--shadow);
+}
+.topbar .dropdown:focus{
+  outline:none;
+  border-color:var(--brand-2);
+  box-shadow:0 0 0 3px rgba(59,130,246,.25);
+}
+.topbar .dropdown option[disabled]{ color:#7a8ca8 }
+
+/* ===== Buttons ===== */
+.btn{
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, var(--brand-2), var(--brand));
+  color:#0b1a32;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:filter .2s, transform .02s;
+  box-shadow:var(--shadow);
+}
+.btn:hover{ filter:brightness(0.98) }
+.btn:active{ transform:translateY(1px) }
+
+.btn.primary{
+  background:linear-gradient(180deg, var(--brand-2), var(--brand));
+  color:#ffffff;
+  border-color:#4eeb25
+  box-shadow  6px 16px rgba(37, 99, 235, .25)
+}
+.btn.primary:hover{ filter:brightness(1.02) }
+
+/* ===== Cards / Panels ===== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin-top:18px;
+  box-shadow:var(--shadow);
+}
+
+.grid{ display:grid; gap:14px; grid-template-columns:repeat(2,1fr) }
+
+.panel{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+
+/* ===== Inputs (global inside cards) ===== */
+textarea,input,select{
+  width:100%;
+  background:#ffffff;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  transition:border-color .15s, box-shadow .15s;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.04);
+}
+textarea:focus, input:focus, select:focus{
+  outline:none;
+  border-color:var(--brand-2);
+  box-shadow:0 0 0 3px rgba(96,165,250,.28);
+}
+
+label{ display:block; margin:8px 0; color:#162642 }
+
+/* ===== Tables ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+th, td{ padding:10px 12px; text-align:left; vertical-align:top }
+th{
+  background:#eef5ff;
+  color:#0b1a32;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+}
+td{ border-bottom:1px solid #e5efff }
+tr:hover td{ background:#f8fbff }
+.page-header{
+  display:flex;
+  align-items:center;          /* same baseline */
+  gap:16px;
+}
+
+.page-tools{
+  margin-left:auto;            /* push to right */
+  display:flex;
+  align-items:center;          /* vertical align with select */
+  gap:10px;
+}
+
+/* Right-side tools row */
+.page-tools{
+  display:flex;
+  align-items:flex-start;   /* align by top edge */
+  gap:10px;
+}
+
+/* Put the label above without adding height */
+.page-header .picker{
+  position:relative;
+  display:inline-block;     /* no extra flex layout here */
+  padding-top:0;            /* override previous rule */
+}
+
+.page-header .picker span{
+  position:absolute;
+  top:-14px;                /* sit above the select */
+  left:2px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1;
+  pointer-events:none;
+}
+
+.page-header .picker select{
+  height:36px;              /* match button height */
+  margin:0;
+}
+
+
+
+
+/* Optional: make select height match buttons a bit better */
+.page-tools select{
+  height:38px;                 /* close to .btn height */
+  padding:0 12px;
+}
+
+/* ===== Editable section titles ===== */
+
+.editable-title{
+  position:relative;
+  cursor:text;
+}
+.editable-title:hover{
+  text-decoration:underline dotted;
+}
+.editable-title[contenteditable="true"]{
+  background:#fffbe6;
+  outline:2px solid #f4e4a3;
+  border-radius:8px;
+  padding:2px 6px;
+}
+
+/* ===== Dialogs ===== */
+dialog{
+  border:none; border-radius:16px; padding:0;
+  background:#ffffff; color:var(--text);
+  box-shadow:var(--shadow-strong);
+}
+dialog form{ padding:18px; min-width:320px }
+dialog h3{ margin:0 0 8px 0; color:#0b1a32 }
+
+menu{
+  display:flex; gap:10px;
+  justify-content:flex-end; margin:12px 0 0 0; padding:0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:800px){
+  .grid{ grid-template-columns:1fr }
+  .topbar .container{ gap:12px }
+  .topbar .dropdown{ width:100% }
+}
+/* ===== Nested Select (custom) ===== */
+.menu-select{ 
+  position:relative;
+  width:420px; 
+  max-width:100%;
+  z-index: 1100 
+
+}
+.menu-trigger{
+  width:100%;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(180deg, var(--brand-2), var(--brand)); 
+  color:var(--text);
+  border:1px solid var(--line); border-radius:10px;
+  padding:10px 14px; font-size:14px; cursor:pointer; box-shadow:var(--shadow);
+}
+.menu-trigger:focus{ outline:none; border-color:var(--brand-2); box-shadow:0 0 0 3px rgba(59,130,246,.25) }
+.menu-list{
+  position:absolute; left:0; right:0; top:calc(100% + 6px);
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  box-shadow:var(--shadow-strong); padding:6px; display:none;  z-index: 1200 !important;
+}
+.menu-select[aria-expanded="true"] .menu-list{ display:block }
+
+.menu-item, .menu-link{
+  width:100%; text-align:left; background:transparent; border:none;
+  color:#0b1a32; font:inherit; padding:10px 12px; border-radius:8px; cursor:pointer;
+}
+.menu-item:hover, .menu-link:hover{ background:#f6f9ff }
+.menu-item:focus, .menu-link:focus{ outline:none; box-shadow:0 0 0 3px rgba(96,165,250,.28) }
+
+.has-submenu{ position:relative; }
+.submenu{
+  position:absolute; top:0; left:calc(100% + 6px);
+  min-width:220px; background:#fff; border:1px solid var(--line);
+  border-radius:12px; box-shadow:var(--shadow-strong); padding:6px; display:none;
+}
+.has-submenu[aria-expanded="true"] .submenu{ display:block }
+.submenu-caret{ float:right; color:var(--muted) }
+
+.menu-current{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+
+/* Mobile: stack submenu below */
+@media (max-width:800px){
+  .submenu{ position:static; left:auto; top:auto; margin-top:6px }
+}
+
+.page-title{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin-bottom:8px;
+}
+
+.buildref-wrap{
+  display:flex; align-items:center; gap:8px;
+  background:linear-gradient(180deg, var(--brand-2), var(--brand));
+  border-radius:10px; padding:8px 10px;
+  box-shadow:var(--shadow);
+}
+
+.buildref-label{
+  font-weight:600; color:#5b4c00; white-space:nowrap;
+}
+
+.buildref-input{
+  width:220px; max-width:36vw;
+  background:transparent; border:none; outline:none;
+  color:var(--text); font-size:14px;
+}
+
+@media (max-width:800px){
+  .page-title{ flex-direction:column; align-items:flex-start }
+  .buildref-input{ width:100% }
+}
+
+/* edit mode */
+.card.edit-mode { outline: 2px dashed rgba(37,99,235,.35) }
+
+.panel {
+  position: relative;
+  background:linear-gradient(180deg, var(--brand-2), var(--brand));
+  border: 1px solid #f7f9d8;
+  box-shadow: 0 4px 10px rgba(120, 30, 30, 0.08);
+  padding-top: 0px !important;    /* was 14px */
+}
+/* Reduce the title's bottom spacing */
+.panel h2 {
+  margin-bottom: 1px !important;  /* was ~10–12px */
+}
+
+.panel-tools{
+  position:absolute; top:8px; right:8px;
+  display:none; gap:6px;
+   top: -4px !important;
+}
+.card.edit-mode .panel-tools{ display:flex }
+
+.tool-btn{
+  border:1px solid var(--line);
+  background:#fff; padding:4px 6px; border-radius:8px; cursor:pointer;
+  font-size:12px; box-shadow:var(--shadow);
+}
+.tool-btn:hover{ filter:brightness(0.98) }
+.tool-danger{ color:#b91c1c; border-color:#fca5a5 }
+.tool-muted{ color:#475569 }
+
+/* Build Version badge text fix */
+.buildref-wrap,
+.buildref-label,
+.buildref-value {
+  color: #ffffff !important;
+
+}
+
+/* Optional: add slight text shadow for readability */
+.buildref-wrap {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* ===== Topbar AI Button ===== */
+
+.ai-top-btn {
+  margin-left: 16px;                 /* Test Suite’den biraz ayrıl */
+  white-space: nowrap;
+}
+
+/* “yükleniyor” durumunda stil (JS’te class ekleyeceğiz) */
+.ai-top-btn.is-busy {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+
+
+
+
